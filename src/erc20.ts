@@ -2,7 +2,7 @@ import { Web3 } from "web3";
 import { Cache } from "./cache";
 
 // ERC20 Contract ABI
-const contractABI = require("../abis/ERC20.json");
+import contractABI from "../abis/ERC20.json";
 
 // Important, use a production rpc url for historic sync
 function getRpcUrl(chainId: number): string {
@@ -19,6 +19,7 @@ function getRpcUrl(chainId: number): string {
 // Function to get ERC20 token details
 export async function getErc20TokenDetails(
   contractAddress: string,
+  chainId: number
 ): Promise<{
   readonly name: string;
   readonly decimals: number;

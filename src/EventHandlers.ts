@@ -2,7 +2,7 @@ import { indexer } from "envio";
 /*
  * Please refer to https://docs.envio.dev for a thorough guide on all Envio indexer features
  */
-import { CLFactory_PoolCreated, Voter_GaugeCreated, PoolFactory_PoolCreated, PoolFactory_SetCustomFee, Pool, Pool_Sync, Pool_Swap, BribeVotingReward, BribeVotingReward_Deposit, BribeVotingReward_NotifyReward, BribeVotingReward_Withdraw, Gauge, Gauge_NotifyReward, Token } from "envio";
+import { CLFactory_PoolCreated, Voter_GaugeCreated, PoolFactory_PoolCreated, PoolFactory_SetCustomFee, Pool_Sync, Pool_Swap, BribeVotingReward_Deposit, BribeVotingReward_NotifyReward, BribeVotingReward_Withdraw, Gauge_NotifyReward, Token } from "envio";
 
 import { getErc20TokenDetails } from "./erc20";
 
@@ -28,7 +28,7 @@ indexer.onEvent(
 
 indexer.contractRegister(
   { contract: "Voter", event: "GaugeCreated" },
-  ({ event, context }) => {
+  async ({ event, context }) => {
   context.chain.BribeVotingReward.add(event.params.bribeVotingReward);
   context.chain.Gauge.add(event.params.gauge);
 }
@@ -56,7 +56,7 @@ indexer.onEvent(
 
 indexer.contractRegister(
   { contract: "PoolFactory", event: "PoolCreated" },
-  ({ event, context }) => {
+  async ({ event, context }) => {
   context.chain.Pool.add(event.params.pool);
 }
 );
@@ -196,6 +196,7 @@ indexer.onEvent(
 
 async function saveTokenDetails(
   address: string,
+  chainId: number,
   context: any
 ) {
   try {
